@@ -1,0 +1,54 @@
+@model IEnumerable<LibraryManagementSystem.Web.Models.Loan>
+@{
+    ViewData["Title"] = "Loan Report";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2>Loan Activity Report</h2>
+        <p class="text-muted">A comprehensive list of all book borrowing activities.</p>
+    </div>
+    <div class="col text-end">
+        <button onclick="window.print()" class="btn btn-outline-secondary">
+            <i class="bi bi-printer"></i> Print Report
+        </button>
+    </div>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Book Title</th>
+                        <th>Member Name</th>
+                        <th>Loan Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.LoanId</td>
+                            <td>@item.BookTitle</td>
+                            <td>@item.UserName</td>
+                            <td>@item.LoanDate.ToString("yyyy-MM-dd")</td>
+                            <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+                            <td>@(item.ReturnDate?.ToString("yyyy-MM-dd") ?? "N/A")</td>
+                            <td>
+                                <span class="badge @(item.Status == "Returned" ? "bg-success" : "bg-warning")">
+                                    @item.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

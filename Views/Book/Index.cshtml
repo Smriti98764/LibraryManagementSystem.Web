@@ -1,0 +1,52 @@
+@model IEnumerable<LibraryManagementSystem.Web.Models.Book>
+@{
+    ViewData["Title"] = "Manage Books";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h2>Books Collection</h2>
+    </div>
+    <div class="col text-end">
+        <a asp-action="Create" class="btn btn-primary">Add New Book</a>
+    </div>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>ISBN</th>
+                    <th>Author</th>
+                    <th>Year</th>
+                    <th>Stock</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.ISBN</td>
+                        <td>@item.AuthorName</td>
+                        <td>@item.PublishedYear</td>
+                        <td>@item.Quantity</td>
+                        <td>
+                            <span class="badge @(item.AvailableQuantity > 0 ? "bg-success" : "bg-danger")">
+                                @item.AvailableQuantity
+                            </span>
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
